@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP-Flow | 머릿속 아이디어를 돈이 되는 특허로</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#0B132B',
+            primary: '#2563EB',
+            secondary: '#00D4FF',
+            text: '#F8FAFC',
+            surface: '#1A2342'
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Styles */
+    body {
+      background-color: #0B132B;
+      color: #F8FAFC;
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      scroll-behavior: smooth;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(to right, #00D4FF, #2563EB);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(to right, #2563EB, #00D4FF);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 10px 25px -5px rgba(0, 212, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border: 1px solid #F8FAFC;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      background-color: rgba(248, 250, 252, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .glass-card {
+      background: rgba(26, 35, 66, 0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(248, 250, 252, 0.1);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 212, 255, 0.5);
+    }
+
+    /* Hero Background Animation */
+    .hero-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle at center, rgba(37, 99, 235, 0.15) 0%, rgba(11, 19, 43, 1) 50%);
+      animation: pulseBg 15s infinite alternate ease-in-out;
+    }
+    @keyframes pulseBg {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.1) translate(-2%, -2%); }
+    }
+
+    .feature-img-wrapper {
+      position: relative;
+    }
+    .feature-img-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(37,99,235,0.2) 0%, rgba(0,212,255,0) 100%);
+      border-radius: 0.75rem;
+    }
+
+    /* Final CTA Gradient */
+    .final-cta-bg {
+      background: linear-gradient(180deg, #0B132B 0%, #080f22 100%);
+      position: relative;
+    }
+    .final-cta-bg::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,212,255,0.5), transparent);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-secondary selection:text-background">
+
+  <!-- 1. HEADER -->
+  <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-background/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Logo -->
+        <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+          <svg class="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+          <span class="font-bold text-2xl tracking-tight">IP-Flow</span>
+        </div>
+        
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex space-x-8">
+          <a href="#feature1" class="text-text hover:text-secondary transition-colors text-sm font-medium">AI 초안 작성</a>
+          <a href="#feature2" class="text-text hover:text-secondary transition-colors text-sm font-medium">변리사 매칭</a>
+          <a href="#feature3" class="text-text hover:text-secondary transition-colors text-sm font-medium">IP 거래·펀딩</a>
+          <a href="#audience" class="text-text hover:text-secondary transition-colors text-sm font-medium">이용 방법</a>
+        </nav>
+
+        <!-- CTA Button -->
+        <div class="hidden md:flex">
+          <a href="#start" class="btn-primary text-white px-6 py-2.5 rounded-full text-sm font-semibold shadow-lg">시작하기</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center">
+          <button class="text-text hover:text-secondary focus:outline-none" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex items-center min-h-screen">
+    <div class="hero-bg"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-4xl mx-auto">
+        <h1 class="text-4xl md:text-5xl lg:text-[48px] font-extrabold tracking-tight leading-tight mb-6">
+          머릿속 아이디어를 돈이 되는 특허로.<br />
+          <span class="gradient-text">AI 초안 작성부터 변리사 검토, IP 거래까지 한 번에.</span>
+        </h1>
+        <p class="mt-4 text-lg md:text-xl text-gray-300 mb-10 leading-relaxed font-light break-keep">
+          좋은 아이디어가 있는데 특허 작성이 막막하셨나요?<br class="hidden md:block" />
+          외부 AI가 정교하게 초안을 설계하고, 파트너 변리사가 검토하며, 출원 후 라이선싱과 크라우드펀딩까지 원스톱으로 연결하는 IP 사업화 가속 플랫폼 <strong class="text-white font-semibold">IP-Flow</strong>를 경험해 보세요.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#start" class="btn-primary text-white px-8 py-4 rounded-full text-base sm:text-lg font-bold flex items-center justify-center gap-2">
+            5분 만에 무료 AI 초안 작성하기 
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+          <a href="#" class="btn-secondary text-white px-8 py-4 rounded-full text-base sm:text-lg font-medium flex items-center justify-center">
+            서비스 소개서 다운로드
+          </a>
+        </div>
+
+        <div class="mt-16 pt-8 border-t border-white/10 inline-block w-full max-w-2xl">
+          <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6 text-sm text-gray-400">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              현재까지 누적 초안 작성 건수 <span class="text-white font-bold">14,208건</span>
+            </div>
+            <div class="hidden sm:block w-1 h-1 bg-gray-500 rounded-full"></div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+              파트너 변리사 네트워크 <span class="text-white font-bold">120+명</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FEATURE SECTION -->
+  <section class="py-24 bg-background relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Feature 01 -->
+      <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 mb-32 pt-20" id="feature1">
+        <div class="w-full lg:w-1/2 order-2 lg:order-1">
+          <div class="feature-img-wrapper rounded-xl overflow-hidden shadow-2xl shadow-primary/20 border border-white/5">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="AI 기반 초안 설계 대시보드" class="w-full h-auto object-cover opacity-80 mix-blend-screen" />
+          </div>
+        </div>
+        <div class="w-full lg:w-1/2 order-1 lg:order-2">
+          <div class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-secondary text-sm font-semibold mb-6">
+            01. AI 기반 초안 설계
+          </div>
+          <h2 class="text-3xl lg:text-4xl font-bold mb-6 leading-tight">구두 설명만으로<br/>완벽한 특허 문서 기틀을 잡다</h2>
+          <p class="text-gray-300 text-base lg:text-lg leading-relaxed break-keep">
+            발명의 핵심 구성과 차별성만 간편하게 입력하세요. 고도화된 AI Agent가 <strong class="text-white font-semibold">특허·실용신안 명세서, 청구항, 도면설명, 선행기술 대비표</strong>의 완성도 높은 초안을 즉시 작성합니다. 특허사무소 방문 전, 막막했던 서류 준비가 단 몇 분 만에 해결됩니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 02 -->
+      <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 mb-32 pt-20" id="feature2">
+        <div class="w-full lg:w-1/2">
+          <div class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-secondary text-sm font-semibold mb-6">
+            02. 변리사 일대일 검증
+          </div>
+          <h2 class="text-3xl lg:text-4xl font-bold mb-6 leading-tight">최고의 전문가들이<br/>완성하는 단단한 권리 범위</h2>
+          <p class="text-gray-300 text-base lg:text-lg leading-relaxed mb-4 break-keep">
+            AI가 작성한 초안을 토대로 검증된 파트너 변리사를 매칭해 드립니다. 출원 가능성 분석, 청구 범위 조정, 강력한 방어 전략 수립까지 꼼꼼한 전문가 자문을 거쳐 안전하게 권리를 보호받으세요.
+          </p>
+          <p class="text-sm text-gray-500 italic break-keep bg-white/5 p-4 rounded-lg border border-white/5">
+            ※ 본 플랫폼은 직접 출원대리를 하지 않으며, 전문 변리사와의 안전한 개별 계약을 중개합니다.
+          </p>
+        </div>
+        <div class="w-full lg:w-1/2">
+          <div class="feature-img-wrapper rounded-xl overflow-hidden shadow-2xl shadow-primary/20 border border-white/5">
+            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="변리사 검증 및 분석 리포트" class="w-full h-auto object-cover opacity-80 mix-blend-screen" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 03 -->
+      <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 pt-20" id="feature3">
+        <div class="w-full lg:w-1/2 order-2 lg:order-1">
+          <div class="feature-img-wrapper rounded-xl overflow-hidden shadow-2xl shadow-primary/20 border border-white/5">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="IP 마켓플레이스 대시보드" class="w-full h-auto object-cover opacity-80 mix-blend-screen" />
+          </div>
+        </div>
+        <div class="w-full lg:w-1/2 order-1 lg:order-2">
+          <div class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-secondary text-sm font-semibold mb-6">
+            03. IP 사업화 및 중개
+          </div>
+          <h2 class="text-3xl lg:text-4xl font-bold mb-6 leading-tight">특허 출원과 동시에<br/>시작되는 나의 비즈니스</h2>
+          <p class="text-gray-300 text-base lg:text-lg leading-relaxed break-keep">
+            출원 완료된 특허가 장롱 속 문서로 썩지 않도록 지원합니다. 작성된 IP 초안을 기반으로 <strong class="text-white font-semibold">IP 요약서, 기술소개서(SMK), 크라우드펀딩 자료</strong>를 자동 생성해 드립니다. 라이선싱 거래, 경쟁 입찰 마켓 등록, 제조사 매칭을 통해 아이디어를 즉시 수익으로 전환하세요.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. TARGET AUDIENCE MESSAGE -->
+  <section class="py-24 bg-surface/30 border-y border-white/5 relative z-10" id="audience">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">누구를 위한 서비스인가요?</h2>
+        <p class="text-lg lg:text-xl text-secondary font-medium">아이디어를 가진 모든 이들의 무기가 됩니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Card 1 -->
+        <div class="glass-card rounded-2xl p-8 h-full flex flex-col">
+          <div class="w-14 h-14 rounded-2xl bg-primary/20 flex items-center justify-center mb-6 border border-primary/30">
+            <svg class="w-7 h-7 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-6 text-white border-b border-white/10 pb-4">예비창업자 & 개인 발명가</h3>
+          <div class="mb-6 flex-1">
+            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-2">Pain Point</span>
+            <p class="text-gray-400 text-sm leading-relaxed break-keep">"기막힌 아이디어는 있는데, 특허 명세서 작성법을 전혀 모르겠어요."</p>
+          </div>
+          <div class="bg-primary/5 p-4 rounded-lg border border-primary/10">
+            <span class="text-xs font-bold text-secondary uppercase tracking-wider block mb-2">Solution</span>
+            <p class="text-gray-100 text-sm leading-relaxed font-medium break-keep">"일상어로 설명해도 완벽한 특허 초안을 완성해 변리사 미팅 준비 시간을 90% 단축해 드립니다."</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card rounded-2xl p-8 relative overflow-hidden h-full flex flex-col border-primary/30 shadow-[0_0_30px_rgba(37,99,235,0.15)]">
+          <div class="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent pointer-events-none"></div>
+          <div class="w-14 h-14 rounded-2xl bg-primary/20 flex items-center justify-center mb-6 border border-primary/30 relative z-10">
+            <svg class="w-7 h-7 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-6 text-white border-b border-white/10 pb-4 relative z-10">스타트업 & 중소기업</h3>
+          <div class="mb-6 flex-1 relative z-10">
+            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-2">Pain Point</span>
+            <p class="text-gray-400 text-sm leading-relaxed break-keep">"특허 출원은 마쳤는데, 이걸 어떻게 투자나 매출로 연결해야 할지 막막해요."</p>
+          </div>
+          <div class="bg-primary/5 p-4 rounded-lg border border-primary/10 relative z-10">
+            <span class="text-xs font-bold text-secondary uppercase tracking-wider block mb-2">Solution</span>
+            <p class="text-gray-100 text-sm leading-relaxed font-medium break-keep">"출원 준비 단계부터 투자용 테크 시트(SMK)와 펀딩 자료를 동시에 준비하여 사업화 속도를 극대화합니다."</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card rounded-2xl p-8 h-full flex flex-col">
+          <div class="w-14 h-14 rounded-2xl bg-primary/20 flex items-center justify-center mb-6 border border-primary/30">
+            <svg class="w-7 h-7 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-6 text-white border-b border-white/10 pb-4">변리사 & 특허 사무소 <span class="text-xs font-normal text-gray-400 ml-1">(파트너)</span></h3>
+          <div class="mb-6 flex-1">
+            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-2">Pain Point</span>
+            <p class="text-gray-400 text-sm leading-relaxed break-keep">"고객의 정돈되지 않은 아이디어를 파악하느라 상담과 준비 조율 과정이 너무 길어집니다."</p>
+          </div>
+          <div class="bg-primary/5 p-4 rounded-lg border border-primary/10">
+            <span class="text-xs font-bold text-secondary uppercase tracking-wider block mb-2">Solution</span>
+            <p class="text-gray-100 text-sm leading-relaxed font-medium break-keep">"체계적으로 정리된 AI 초안 문서를 사전 검토하여, 고부가가치 자문 업무에만 집중할 수 있습니다."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FINAL CTA SECTION -->
+  <section class="final-cta-bg pt-32 pb-40 relative z-10" id="start">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl lg:text-[48px] font-extrabold mb-6 leading-tight text-white">
+        망설이는 순간에도<br />당신의 아이디어는 흐르고 있습니다.
+      </h2>
+      <p class="text-xl md:text-2xl font-bold gradient-text mb-8">
+        지금, IP-Flow와 함께 진짜 가치로 바꾸세요.
+      </p>
+      <p class="text-gray-400 text-base md:text-lg mb-12 font-light">
+        "단 5분이면 아이디어의 초안이 눈앞에 나타납니다. 첫 초안 작성은 100% 무료입니다."
+      </p>
+      
+      <a href="#" class="inline-flex items-center justify-center btn-primary text-white px-8 md:px-12 py-4 md:py-5 rounded-full text-lg md:text-xl font-bold group shadow-[0_0_40px_rgba(37,99,235,0.3)] w-full sm:w-auto">
+        지금 바로 AI 초안 작성해보기 (무료)
+        <svg class="w-6 h-6 ml-3 transform group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer class="bg-[#050914] pt-16 pb-10 border-t border-white/10 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start gap-10 mb-12">
+        <!-- 좌측 정보 -->
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-6">
+            <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            <span class="font-bold text-xl tracking-tight text-gray-400">IP-Flow</span>
+          </div>
+          <div class="text-gray-500 text-sm space-y-2 leading-relaxed">
+            <p>상호명: (주)아이피플로우 <span class="mx-2">|</span> 대표자: OOO <span class="mx-2">|</span> 사업자등록번호: 000-00-00000</p>
+            <p>주소: 서울특별시 OO구 OO로 OOO, OO층 <span class="mx-2">|</span> 고객센터: support@ip-flow.co.kr</p>
+          </div>
+        </div>
+
+        <!-- 우측 메뉴 -->
+        <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-400 md:justify-end">
+          <a href="#" class="hover:text-white transition-colors">이용약관</a>
+          <a href="#" class="hover:text-white transition-colors font-medium text-gray-300">개인정보처리방침</a>
+          <a href="#" class="hover:text-white transition-colors">제휴 문의</a>
+          <a href="#" class="hover:text-secondary transition-colors text-primary font-medium">변리사 파트너 신청</a>
+        </div>
+      </div>
+
+      <!-- 법적 책임 고지 -->
+      <div class="bg-white/5 p-5 md:p-6 rounded-xl mb-8 border border-white/5">
+        <p class="text-gray-500 text-xs leading-relaxed text-justify sm:text-center break-keep">
+          <strong>※ 법적 책임 고지:</strong> IP-Flow는 특허법 및 변리사법을 준수합니다. 본 플랫폼은 외부 AI 기술을 통한 명세서 초안 작성을 지원하고 전문 변리사 회원과의 매칭을 제공할 뿐, 직접적인 특허출원 대리 업무나 법률 대리 업무를 수행하지 않습니다. 모든 실제 권리화 출원 업무는 정식 등록된 파트너 변리사와의 개별 수임 계약을 통해 안전하게 진행됩니다.
+        </p>
+      </div>
+
+      <div class="text-center text-gray-600 text-sm font-medium">
+        &copy; 2026 IP-Flow Inc. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
